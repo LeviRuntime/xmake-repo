@@ -28,10 +28,11 @@ function main(package, opt)
     local result = table.clone(base)
     result.version = package:version_str()
     result.links = table.join(clang, llvm)
+    result.syslinks = table.join(syslinks, {"version"})
     result.components = {
         __base = base,
         llvm = {links = llvm},
-        clang = {links = clang}
+        clang = {links = clang, syslinks = {"version"}}
     }
     return result
 end
