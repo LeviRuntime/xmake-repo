@@ -6,15 +6,15 @@ package("llvm-prebuilt")
 
     add_versionfiles("versions.txt")
 
-    add_configs("shared", {description = "Use shared C++ libraries", default = false, type = "boolean", readonly = true})
-    add_configs("runtimes", {description = "MSVC runtime", default = "MD", type = "string", readonly = true})
+    add_configs("shared", { description = "Use shared C++ libraries", default = false, type = "boolean", readonly = true })
+    add_configs("runtimes", { description = "MSVC runtime", default = "MD", type = "string", readonly = true })
 
     add_defines("CLANG_BUILD_STATIC", "LLVM_BUILD_STATIC")
 
     on_load(function(package)
         package:addenv("PATH", "bin")
-        package:add("components", "llvm", {default = true})
-        package:add("components", "clang", {default = true, deps = "llvm"})
+        package:add("components", "llvm", { default = true })
+        package:add("components", "clang", { default = true, deps = "llvm" })
     end)
 
     on_fetch("fetch")
